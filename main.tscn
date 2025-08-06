@@ -1,0 +1,88 @@
+[gd_scene load_steps=9 format=3 uid="uid://db7o2vs6r6k77"]
+
+[ext_resource type="Script" uid="uid://doqkgdr0fjilx" path="res://main.gd" id="1_ig7tw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+
+[sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
+
+[sub_resource type="SystemFont" id="SystemFont_0xm2m"]
+
+[sub_resource type="Theme" id="Theme_h2yge"]
+default_font = SubResource("SystemFont_0xm2m")
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.458405, 0.458405, 0.458405, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_ig7tw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1bvp3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.303185, 0.952932, 0, -0.952932, 0.303185, 0, 1.94803, 0)
+
+[node name="Box" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.58022, 0, 0.81446, 0, 1, 0, -0.81446, 0, 0.58022, -0.239745, 0.551514, -2.86516)
+mesh = SubResource("BoxMesh_lquwl")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.822164, 0.569251, 0, -0.569251, 0.822164, 0, 2.57396, 0)
+
+[node name="ShaderContainer" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.964578, -1.75547)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 474.0
+offset_top = 136.0
+offset_right = 739.0
+offset_bottom = 299.0
+theme = SubResource("Theme_h2yge")
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -33.0
+offset_right = 77.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnableShaderA" type="CheckBox" parent="CanvasLayer/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Enable Shader A"
+
+[node name="EnableShaderB" type="CheckBox" parent="CanvasLayer/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Enable Shader B"
+
+[connection signal="toggled" from="CanvasLayer/Panel/VBoxContainer/EnableShaderA" to="." method="_on_enable_shader_a_toggled"]
+[connection signal="toggled" from="CanvasLayer/Panel/VBoxContainer/EnableShaderB" to="." method="_on_enable_shader_b_toggled"]

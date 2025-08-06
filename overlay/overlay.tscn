@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bl6sug7arlkc5"]
+
+[ext_resource type="Shader" uid="uid://ccfnvlaajxq6e" path="res://overlay.gdshader" id="1_cj75p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_cj75p")
+shader_parameter/max_dots = 800
+shader_parameter/dot_size = 0.7
+shader_parameter/brightness_mult = 1.0
+shader_parameter/invert = false
+shader_parameter/primary_color = Color(0.1, 0.1, 0.2, 1)
+shader_parameter/secondary_color = Color(0.9, 0.9, 0.8, 1)
+
+[node name="ShaderLayer" type="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_h2yge")
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 576.0
+grow_vertical = 2

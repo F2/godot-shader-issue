@@ -1,0 +1,52 @@
+[gd_resource type="ShaderMaterial" load_steps=13 format=3 uid="uid://dw36dt20gi2q5"]
+
+[ext_resource type="Shader" uid="uid://cy4lbak1oxqhx" path="res://explosion/ExplosionShader.gdshader" id="1_kcnf2"]
+[ext_resource type="Texture2D" uid="uid://fhhrgh3618b3" path="res://explosion/normal+.png" id="2_b2ebq"]
+[ext_resource type="Texture2D" uid="uid://cs1w03l4opscw" path="res://explosion/normal-.png" id="3_rbvhi"]
+[ext_resource type="Texture2D" uid="uid://uth1aoyvcs54" path="res://explosion/smokesprite.png" id="4_254cs"]
+
+[sub_resource type="Gradient" id="Gradient_5gfbs"]
+offsets = PackedFloat32Array(0.139908, 0.494681, 0.798165)
+colors = PackedColorArray(0, 0, 0, 1, 0.741176, 0.741176, 0.741176, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a6xao"]
+gradient = SubResource("Gradient_5gfbs")
+width = 2048
+
+[sub_resource type="Gradient" id="Gradient_xh0rg"]
+offsets = PackedFloat32Array(0, 0.0558511, 0.289894)
+colors = PackedColorArray(0, 0, 0, 1, 0.439216, 0.439216, 0.439216, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_snnat"]
+gradient = SubResource("Gradient_xh0rg")
+width = 64
+
+[sub_resource type="Gradient" id="Gradient_snnat"]
+offsets = PackedFloat32Array(0, 0.380319, 0.537234, 0.68883, 0.851064)
+colors = PackedColorArray(0, 0, 0, 0, 0.964706, 0.964706, 0.964706, 1, 1, 0.8, 0.501961, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hk5dv"]
+gradient = SubResource("Gradient_snnat")
+
+[sub_resource type="Gradient" id="Gradient_a6xao"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xh0rg"]
+gradient = SubResource("Gradient_a6xao")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kcnf2")
+shader_parameter/particle_h_frames = 8.0
+shader_parameter/particle_v_frames = 8.0
+shader_parameter/particles_anim_loop = false
+shader_parameter/still_frame = -1.0
+shader_parameter/tex_frg_2 = ExtResource("4_254cs")
+shader_parameter/tex_frg_27 = SubResource("GradientTexture1D_xh0rg")
+shader_parameter/tex_frg_24 = SubResource("GradientTexture1D_a6xao")
+shader_parameter/Soft_limit = 0.1
+shader_parameter/blend_scale = 0.1
+shader_parameter/emission_falloff_multiplier = 0.5
+shader_parameter/tex_frg_25 = SubResource("GradientTexture1D_snnat")
+shader_parameter/tex_frg_26 = SubResource("GradientTexture1D_hk5dv")
+shader_parameter/tex_frg_16 = ExtResource("2_b2ebq")
+shader_parameter/tex_frg_17 = ExtResource("3_rbvhi")
