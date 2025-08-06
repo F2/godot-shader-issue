@@ -11,3 +11,8 @@ The overlay shader will not work for the remainder of the runtime, regardless of
 The issue is only present in the Compatibility Renderer.
 
 The issue has been confirmed in both Godot 4.4.1 and 4.5.beta5.
+
+Shaders used:
+
+- https://godotshaders.com/shader/3d-explosion-vfx/
+- https://godotshaders.com/shader/screen-space-canvas-monotone-halftone/
