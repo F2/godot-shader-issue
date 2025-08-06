@@ -46,7 +46,7 @@ transform = Transform3D(0.58022, 0, 0.81446, 0, 1, 0, -0.81446, 0, 0.58022, -0.2
 mesh = SubResource("BoxMesh_lquwl")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.822164, 0.569251, 0, -0.569251, 0.822164, 0, 2.57396, 0)
+transform = Transform3D(1, 0, 0, 0, 0.822164, 0.569251, 0, -0.569251, 0.822164, 0, 1.58974, 0)
 
 [node name="ShaderContainer" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -55,10 +55,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.964578, -1.75547)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-offset_left = 474.0
-offset_top = 136.0
-offset_right = 739.0
-offset_bottom = 299.0
+offset_left = 448.0
+offset_top = 434.0
+offset_right = 713.0
+offset_bottom = 629.0
 theme = SubResource("Theme_h2yge")
 theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
 
@@ -84,5 +84,14 @@ text = "Enable Shader A"
 layout_mode = 2
 text = "Enable Shader B"
 
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/Panel/VBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "Restart scene"
+
 [connection signal="toggled" from="CanvasLayer/Panel/VBoxContainer/EnableShaderA" to="." method="_on_enable_shader_a_toggled"]
 [connection signal="toggled" from="CanvasLayer/Panel/VBoxContainer/EnableShaderB" to="." method="_on_enable_shader_b_toggled"]
+[connection signal="pressed" from="CanvasLayer/Panel/VBoxContainer/MarginContainer/RestartButton" to="." method="_on_restart_button_pressed"]

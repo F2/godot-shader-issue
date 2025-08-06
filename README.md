@@ -6,7 +6,9 @@ When enabling Shader B first (the explosion), the overlay doesn't work:
 
 ![Screenshot of when the explosion is enabled first](./enable-shader-b-first.jpg)
 
-The overlay shader will not work for the remainder of the runtime, regardless of the explosion being removed, or even loading a completely new scene.
+If you enable the overlay first, it will work for the remainder of the runtime, regardless of how much you toggle each shader.
+
+If you enable the explosion first, the overlay will not work for the remainder of the runtime, regardless of how much you toggle each shader. Even restarting the scene does not make it work. You must restart the game completely.
 
 The issue is only present in the Compatibility Renderer.
 

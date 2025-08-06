@@ -25,3 +25,5 @@ func _on_enable_shader_b_toggled(toggled_on: bool) -> void:
 		explosion.queue_free()
 		explosion = null
 	
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()
